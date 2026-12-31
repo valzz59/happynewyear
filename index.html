@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d13">
+<title>Another Year With You | Bela Silvia</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #160d13;
+    color: #f8e9ed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+:root {
+    --pink: #e9a9bc;
+    --gold: #d8b77b;
+    --dark: #160d13;
+    --soft: #bfa6ad;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px 100px;
+    animation: appear .65s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.small-label {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(38px, 10vw, 65px);
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: normal;
+    color: var(--pink);
+}
+
+p {
+    line-height: 1.9;
+    font-size: 15px;
+    color: #d9c7cd;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 35px);
+    max-width: 390px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 8px;
+    background: rgba(39, 23, 32, .95);
+    border: 1px solid rgba(233,169,188,.22);
+    border-radius: 40px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn {
+    background: transparent;
+    color: #aa929b;
+    border: none;
+    font-size: 11px;
+    padding: 8px 13px;
+    transition: .3s;
+}
+
+.nav-btn.active {
+    color: var(--pink);
+}
+
+/* PAGE 1 */
+
+.hero {
+    text-align: center;
+    padding-top: 100px;
+}
+
+.hero .heart {
+    color: var(--pink);
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.hero .description {
+    max-width: 460px;
+    margin: 25px auto;
+}
+
+.line {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.date-text {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-family: Arial, sans-serif;
+}
+
+.message-card {
+    margin-top: 65px;
+    padding: 30px 24px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(233,169,188,.15);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.message-card p {
+    margin-top: 15px;
+}
+
+/* BUTTON */
+
+.main-btn {
+    margin-top: 30px;
+    background: #b66e85;
+    color: white;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.main-btn:active {
+    transform: scale(.96);
+}
+
+/* PAGE 2 */
+
+.gallery-header {
+    text-align: center;
+    padding: 45px 0 30px;
+}
+
+.gallery-header h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    border: 1px solid rgba(233,169,188,.2);
+    background: #291b23;
+    aspect-ratio: 9 / 16;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+.photo-card:active img {
+    transform: scale(1.03);
+}
+
+.photo-card .photo-number {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-size: 11px;
+    color: white;
+    background: rgba(0,0,0,.4);
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.gallery-note {
+    text-align: center;
+    margin: 35px 0;
+    font-style: italic;
+}
+
+/* PAGE 3 */
+
+.letter-header {
+    text-align: center;
+    padding: 45px 0 35px;
+}
+
+.letter-header h1 {
+    font-size: 43px;
+    margin: 15px 0;
+}
+
+.letter {
+    background: #241820;
+    border: 1px solid rgba(216,183,123,.2);
+    padding: 30px 23px;
+    border-radius: 15px;
+}
+
+.letter .greeting {
+    color: var(--pink);
+    font-size: 23px;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.letter p {
+    margin-bottom: 19px;
+    text-align: left;
+}
+
+.letter .signature {
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 35px;
+}
+
+.final-message {
+    text-align: center;
+    padding: 55px 10px 30px;
+}
+
+.final-message h2 {
+    font-size: 29px;
+    line-height: 1.5;
+}
+
+.final-message .english {
+    font-size: 16px;
+    color: var(--pink);
+    font-style: italic;
+    line-height: 1.9;
+    margin-top: 25px;
+}
+
+.final-message .from {
+    color: var(--gold);
+    margin-top: 25px;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* MUSIC */
+
+.music-control {
+    position: fixed;
+    top: 17px;
+    right: 17px;
+    z-index: 110;
+    background: rgba(39,23,32,.9);
+    border: 1px solid rgba(233,169,188,.25);
+    border-radius: 30px;
+    color: var(--pink);
+    padding: 10px 15px;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #826d76;
+    font-size: 11px;
+    margin-top: 45px;
+    font-family: Arial, sans-serif;
+}
+
+@media (max-width: 400px) {
+    .gallery {
+        gap: 10px;
+    }
+
+    .letter {
+        padding: 25px 18px;
+    }
+
+    .hero {
+        padding-top: 90px;
+    }
+}
+
+/* MESSAGE FOR NOVAL */
+
+.reply-section {
+    margin-top: 45px;
+    padding: 27px 20px;
+    background: #241820;
+    border: 1px solid rgba(233,169,188,.2);
+    border-radius: 17px;
+    text-align: center;
+}
+
+.reply-section h2 {
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.reply-section p {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.reply-section textarea {
+    width: 100%;
+    min-height: 145px;
+    resize: vertical;
+    padding: 16px;
+    background: #160d13;
+    border: 1px solid rgba(233,169,188,.25);
+    border-radius: 12px;
+    color: #f8e9ed;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    line-height: 1.7;
+    outline: none;
+}
+
+.reply-section textarea:focus {
+    border-color: #e9a9bc;
+}
+
+.reply-section textarea::placeholder {
+    color: #826d76;
+}
+
+.send-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #b66e85;
+    color: white;
+    font-size: 14px;
+}
+
+.reply-note {
+    font-size: 11px !important;
+    color: #aa929b;
+    margin-top: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" onclick="toggleMusic()" id="musicBtn">
+    ♫ Play Music
+</button>
+
+<!-- HALAMAN 1 -->
+<section class="page active" id="page1">
+<div class="container">
+
+    <div class="hero">
+        <div class="heart">♡</div>
+
+        <div class="small-label">A little story about us</div>
+
+        <h1>
+            Another Year,<br>
+            Another Chapter<br>
+            <span>With You.</span>
+        </h1>
+
+        <div class="line"></div>
+
+        <div class="date-text">A NEW YEAR • A NEW STORY</div>
+
+        <p class="description">
+            Untuk seseorang yang telah menjadi bagian
+            dari perjalanan hidupku, seseorang yang
+            ingin terus aku temui di setiap halaman
+            cerita berikutnya.
+        </p>
+
+        <h2 style="margin-top:35px;">Bela Silvia ♡</h2>
+
+        <p style="margin-top:10px;">
+            Ada banyak hal yang tidak pernah aku
+            bayangkan sebelumnya, tetapi ternyata
+            Allah izinkan kita sampai sejauh ini.
+        </p>
+
+        <button class="main-btn" onclick="showPage(2)">
+            Our Memories →
+        </button>
+    </div>
+
+    <div class="message-card">
+        <div class="small-label">A special moment</div>
+        <h2 style="margin-top:15px;">Selamat bertambah usia, Bela.</h2>
+
+        <p>
+            Semoga di usia yang baru ini, setiap langkahmu
+            semakin dekat dengan kebahagiaan, segala
+            harapan baikmu perlahan menjadi nyata,
+            dan semoga Allah selalu menjaga serta
+            melindungimu dalam setiap keadaan.
+        </p>
+
+        <div class="line"></div>
+
+        <p>
+            Dan sekarang, kita kembali berada di
+            penghujung tahun. Jujur, aku tidak pernah
+            menyangka kita akan sampai sejauh ini.
+            Dari dua orang yang awalnya saling mengenal,
+            sampai menjadi dua orang yang punya begitu
+            banyak cerita untuk dikenang.
+        </p>
+
+        <p>
+            Tahun boleh berganti, waktu boleh terus berjalan,
+            tetapi ada satu harapan yang ingin aku bawa:
+            semoga kita masih bisa saling menemukan
+            di tahun-tahun berikutnya.
+        </p>
+    </div>
+
+    <footer>Made with love • Noval for Bela</footer>
+</div>
+</section>
+
+
+<!-- HALAMAN 2 -->
+<section class="page" id="page2">
+<div class="container">
+
+    <div class="gallery-header">
+        <div class="small-label">Our little universe</div>
+
+        <h1>Our Memories</h1>
+
+        <p>
+            Beberapa potongan cerita sederhana
+            yang selalu punya tempat tersendiri
+            di dalam ingatanku.
+        </p>
+
+        <div class="line"></div>
+    </div>
+
+    <div class="gallery">
+
+        <div class="photo-card">
+            <img src="image1.jpg" alt="Kenangan 1" loading="lazy">
+            <span class="photo-number">Memory 01</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image2.jpg" alt="Kenangan 2" loading="lazy">
+            <span class="photo-number">Memory 02</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image3.jpg" alt="Kenangan 3" loading="lazy">
+            <span class="photo-number">Memory 03</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image4.jpg" alt="Kenangan 4" loading="lazy">
+            <span class="photo-number">Memory 04</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image5.jpg" alt="Kenangan 5" loading="lazy">
+            <span class="photo-number">Memory 05</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image6.jpg" alt="Kenangan 6" loading="lazy">
+            <span class="photo-number">Memory 06</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image7.jpg" alt="Kenangan 7" loading="lazy">
+            <span class="photo-number">Memory 07</span>
+        </div>
+
+        <div class="photo-card">
+            <img src="image8.jpg" alt="Kenangan 8" loading="lazy">
+            <span class="photo-number">Memory 08</span>
+        </div>
+
+    </div>
+
+    <p class="gallery-note">
+        "Bukan tentang seberapa sempurna sebuah
+        kenangan, tetapi tentang siapa yang ada
+        di dalamnya."
+    </p>
+
+    <div style="text-align:center;">
+        <button class="main-btn" onclick="showPage(3)">
+            A Letter For You →
+        </button>
+    </div>
+
+    <footer>Every picture has its own story ♡</footer>
+</div>
+</section>
+
+
+<!-- HALAMAN 3 -->
+<section class="page" id="page3">
+<div class="container">
+
+    <div class="letter-header">
+        <div class="small-label">Words from my heart</div>
+
+        <h1>A Letter<br>For You.</h1>
+
+        <p>
+            Ada beberapa hal yang mungkin
+            belum sempat aku sampaikan.
+        </p>
+    </div>
+
+    <div class="letter">
+
+        <div class="greeting">
+            Untuk Bela, seseorang yang aku sayangi...
+        </div>
+
+        <p>
+            Sebelumnya, aku ingin mengucapkan terima
+            kasih untuk semuanya. Terima kasih karena
+            sudah hadir dalam hidupku, sudah menjadi
+            bagian dari hari-hariku, dan sudah mau
+            mengenal aku lebih jauh, bahkan dengan
+            segala kekurangan yang aku punya.
+        </p>
+
+        <p>
+            Aku tahu, menjadi seseorang yang berjalan
+            bersamaku tidak selalu mudah. Ada banyak
+            hal tentang diriku yang mungkin terkadang
+            membuatmu kecewa, lelah, atau bahkan
+            bertanya-tanya tentang hubungan ini.
+            Aku sadar bahwa aku bukan seseorang
+            yang sempurna. Masih banyak sikap,
+            perkataan, dan kebiasaan yang harus aku
+            perbaiki.
+        </p>
+
+        <p>
+            Terima kasih karena selama ini kamu sudah
+            mau menerima kekuranganku. Terima kasih
+            karena masih memilih untuk bertahan,
+            masih mau berbicara ketika ada masalah,
+            dan masih memberikan kesempatan untuk
+            kita memperbaiki apa yang pernah salah.
+            Aku benar-benar menghargai semua itu.
+        </p>
+
+        <p>
+            Aku juga ingin meminta maaf. Maaf untuk
+            setiap perkataan yang pernah menyakitimu,
+            untuk sikapku yang terkadang sulit dimengerti,
+            untuk kesalahpahaman yang pernah membuat
+            kita saling menjauh, dan untuk semua
+            kekurangan yang mungkin membuatmu
+            merasa tidak dihargai sebagaimana mestinya.
+        </p>
+
+        <p>
+            Kita sudah melewati banyak hal. Ada hari
+            ketika semuanya terasa begitu indah,
+            ada juga hari ketika kita harus menghadapi
+            perbedaan, ego, kesalahpahaman, dan
+            berbagai masalah yang tidak pernah
+            kita harapkan.
+        </p>
+
+        <p>
+            Namun, dari semua yang sudah terjadi,
+            aku belajar bahwa sebuah hubungan
+            bukan hanya tentang dua orang yang
+            selalu bahagia. Hubungan juga tentang
+            dua orang yang mau belajar memahami,
+            saling mendengarkan, mengakui kesalahan,
+            dan memperbaiki diri tanpa saling
+            menjatuhkan.
+        </p>
+
+        <p>
+            Aku tidak ingin kita hanya menjadi cerita
+            indah di masa sekarang. Aku ingin kita
+            punya cerita yang lebih panjang.
+            Aku ingin melihat bagaimana kita tumbuh,
+            bagaimana impian kita satu per satu
+            tercapai, bagaimana kita belajar menjadi
+            lebih dewasa, dan bagaimana kita
+            menghadapi kehidupan dengan lebih baik.
+        </p>
+
+        <p>
+            Aku izin membawamu ke tahun-tahun
+            berikutnya. Bukan dengan janji bahwa
+            semuanya akan selalu mudah, tetapi
+            dengan niat untuk terus berusaha,
+            terus memperbaiki diri, dan terus
+            belajar menjadi seseorang yang lebih
+            baik untuk masa depan kita.
+        </p>
+
+        <p>
+            Semoga suatu hari nanti, ketika kita
+            mengingat kembali perjalanan ini,
+            kita bisa tersenyum dan berkata bahwa
+            ternyata semua proses, kesabaran,
+            perjuangan, dan doa yang pernah kita
+            lalui tidak sia-sia.
+        </p>
+
+        <p>
+            Aku ingin menjadi seseorang yang bukan
+            hanya ada ketika keadaan sedang baik,
+            tetapi juga seseorang yang mau belajar
+            menghadapi keadaan sulit bersamamu.
+            Aku ingin kita saling mendukung dalam
+            mengejar cita-cita, saling mengingatkan
+            dalam kebaikan, dan tidak lupa melibatkan
+            Allah dalam setiap langkah yang kita ambil.
+        </p>
+
+        <p>
+            Aku tidak tahu persis bagaimana kehidupan
+            kita di masa depan. Akan ada banyak hal
+            yang mungkin belum bisa kita prediksi.
+            Tetapi aku berharap, jika memang Allah
+            menakdirkan kita bersama, semoga
+            perjalanan ini membawa kita menuju
+            tujuan yang baik, hingga suatu hari nanti
+            kita bisa menua bersama.
+        </p>
+
+        <p>
+            Jangan pernah merasa harus menjadi
+            sempurna di hadapanku. Aku pun masih
+            terus belajar. Mari kita tumbuh bersama,
+            bukan saling menuntut kesempurnaan,
+            tetapi saling menguatkan untuk menjadi
+            versi diri yang lebih baik.
+        </p>
+
+        <p>
+            Sekali lagi, terima kasih sudah menjadi
+            bagian dari ceritaku sampai hari ini.
+            Terima kasih sudah bertahan sejauh ini.
+            Terima kasih untuk setiap waktu,
+            perhatian, tawa, cerita, dan hal-hal
+            sederhana yang mungkin tidak selalu
+            bisa aku ungkapkan dengan kata-kata.
+        </p>
+
+        <p>
+            Semoga tahun yang baru ini membawa
+            lebih banyak kebahagiaan untukmu,
+            lebih banyak kesempatan untuk kita,
+            dan lebih banyak alasan untuk bersyukur.
+            Semoga segala impian baikmu dimudahkan
+            dan semoga kita selalu berada dalam
+            lindungan-Nya.
+        </p>
+
+        <p>
+            Aku ingin terus mengenalmu, bahkan
+            ketika waktu mengubah banyak hal.
+            Aku ingin terus menciptakan kenangan
+            baru bersamamu, bukan hanya mengulang
+            cerita yang lama.
+        </p>
+
+        <p>
+            Mari kita lanjutkan cerita ini,
+            satu tahun demi satu tahun,
+            satu langkah demi satu langkah.
+            Semoga tujuan yang selama ini kita
+            harapkan bisa menjadi kenyataan.
+        </p>
+
+        <p>
+            Dan jika nanti kita berhasil sampai
+            pada titik yang selama ini kita impikan,
+            aku harap kita masih menjadi dua orang
+            yang sama-sama bersyukur karena
+            pernah memilih untuk berjuang.
+        </p>
+
+        <div class="signature">
+            With all my sincerity,<br>
+            Noval ♡
+        </div>
+
+    </div>
+
+    <div class="final-message">
+
+        <div style="font-size:35px;color:var(--pink);">
+            ♡
+        </div>
+
+        <h2>
+            To More Years,<br>
+            More Memories,<br>
+            And More Us.
+        </h2>
+
+        <p class="english">
+            "Happy New Year, my love, Bela Silvia.
+            Stay by my side and be my partner forever
+            in the years to come."
+        </p>
+
+        <div class="line"></div>
+
+        <div class="from">
+            FROM NOVAL TEGAR FIRMANSYAH
+        </div>
+
+        <p style="margin-top:35px;font-size:12px;">
+            One story. Two hearts. Many years to come.
+        </p>
+
+        <button class="main-btn" onclick="showPage(1)">
+            ↺ Read Our Story Again
+        </button>
+
+    </div>
+
+    <footer>Made specially for Bela Silvia ♡</footer>
+</div>
+</section>
+
+<!-- PESAN UNTUK NOVAL -->
+
+<div class="reply-section">
+
+    <div style="font-size:30px;color:#e9a9bc;">♡</div>
+
+    <div class="small-label">A little message for me</div>
+
+    <h2>Now It's Your Turn, Sayangg.</h2>
+
+    <p>
+        Setelah membaca semua cerita dan kata-kataku,
+        aku ingin tahu apa yang ingin kamu sampaikan.
+        Tidak perlu kata-kata sempurna,
+        cukup tulis apa yang ada di hatimu.
+    </p>
+
+    <textarea
+        id="belaMessage"
+        placeholder="Dear Mass...&#10;&#10;Aku mau bilang sesuatu..."
+    ></textarea>
+
+    <button class="send-btn" onclick="sendMessage()">
+        ♡ Kirim Pesan Untuk Noval
+    </button>
+
+    <p class="reply-note">
+        Pesanmu akan dikirim langsung melalui WhatsApp.
+    </p>
+
+</div>
+
+
+
+<!-- NAVIGASI -->
+<nav class="navigation">
+    <button class="nav-btn active" onclick="showPage(1)" id="nav1">
+        01 · Home
+    </button>
+
+    <button class="nav-btn" onclick="showPage(2)" id="nav2">
+        02 · Memories
+    </button>
+
+    <button class="nav-btn" onclick="showPage(3)" id="nav3">
+        03 · Letter
+    </button>
+</nav>
+
+
+
+<script>
+let currentPage = 1;
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+function showPage(number) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById("page" + number).classList.add("active");
+    document.getElementById("nav" + number).classList.add("active");
+
+    currentPage = number;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function toggleMusic() {
+
+    if (music.paused) {
+        music.play().then(() => {
+            musicBtn.innerHTML = "♫ Pause Music";
+        }).catch(() => {
+            musicBtn.innerHTML = "♫ Try Again";
+        });
+    } else {
+        music.pause();
+        musicBtn.innerHTML = "♫ Play Music";
+    }
+}
+
+function sendMessage() {
+
+    const message = document
+        .getElementById("belaMessage")
+        .value.trim();
+
+    if (message === "") {
+        alert("Tulis pesanmu terlebih dahulu ya, Bela ♡");
+        return;
+    }
+
+    const phone = "6285809407332";
+
+    const text =
+`Halo Mass ♡
+
+Aku sudah membaca website yang kamu buat.
+
+Ada sesuatu yang ingin aku sampaikan:
+
+${message}
+
+From: Bela Silvia ♡`;
+
+    const whatsappURL =
+        "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(text);
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
